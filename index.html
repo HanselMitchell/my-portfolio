@@ -464,6 +464,19 @@
                         </button>
                     </article>
                 </div>
+
+                <!-- More builds: rendered from BUILDS in the script below -->
+                <div class="flex items-end justify-between gap-6 mt-16 mb-8 reveal">
+                    <div>
+                        <h2 class="label t-body">More builds</h2>
+                        <p class="mt-3 max-w-lg text-sm t-faint">Prototypes, concepts and coursework across hardware, software and networks.</p>
+                    </div>
+                </div>
+                <ul id="build-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5"></ul>
+                <div class="mt-8 flex justify-center">
+                    <button type="button" id="build-toggle" aria-controls="build-grid" aria-expanded="false" class="press px-5 py-2.5 rounded-full text-sm border b-line t-body h-strong transition-colors"></button>
+                </div>
+                <noscript><p class="t-muted">Enable JavaScript to see more builds.</p></noscript>
             </div>
         </section>
 
@@ -656,6 +669,13 @@
                 </div>
                 <div id="award-groups" class="space-y-10" aria-live="polite"></div>
                 <noscript><p class="t-muted">Enable JavaScript to see the list of awards.</p></noscript>
+
+                <!-- Licenses & certifications: rendered from CERTS in the script below -->
+                <div id="certifications" class="mt-16 mb-8 reveal">
+                    <h2 class="label t-body">Licenses &amp; certifications</h2>
+                </div>
+                <ul id="cert-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></ul>
+                <noscript><p class="t-muted">Enable JavaScript to see the list of certifications.</p></noscript>
             </div>
         </section>
 
@@ -803,6 +823,36 @@
         // level: international | national | university
         // place: 1 | 2 | 'fav' | 'special' | 'finalist' | 'medal'
         // date: 'YYYY-MM-DD', or 'YYYY' when only the year is known
+        /* More builds. The first BUILDS_SHOWN show by default; images are 800x500 webp in ./images/builds/ */
+        const BUILDS_SHOWN = 8;
+        const BUILDS = [
+            { img: 'linksar', title: 'LinkSAR', type: 'Search & rescue', year: '2025', text: 'Proposed portable communication device that keeps rescue teams connected without cell towers, using a Raspberry Pi, software-defined radio and a self-healing mesh.', role: 'Team Leader' },
+            { img: 'triage-doc', title: 'Triage-Doc', type: 'Health tech', year: '2025', text: 'Triage prototype for GEMASTIK XVIII that combines vital-sign sensors, an ESP-CAM and AI to suggest patient priority on a web dashboard. Custom PCB and 3D-printed casing.' },
+            { img: 'armor', title: 'A.R.M.O.R', type: 'Digital twin', year: '2026', text: 'Digital-twin concept and scaled rover prototype for mining fleets, built for ASTRANAUTS 2026 with a Raspberry Pi 5, LiDAR, cameras and GPS.' },
+            { img: 'senpinel', title: 'SENPINEL', type: 'Edge AI', year: '2026', text: 'Terminal monitor for a Raspberry Pi 5 where a local TinyLlama model explains system conditions in plain language. Built with Python and Bash.', role: 'Linux Monitoring & AI Engineer' },
+            { img: 'heart-rate', title: 'Heart Rate Detector', type: 'Health tech', text: 'Handheld device in a 3D-printed case that reads heart rate and SpO2 from a fingertip and shows them on a built-in display.' },
+            { img: 'robot-vacuum', title: 'Robot Vacuum Cleaner', type: 'Robotics', text: 'Arduino Uno robot that vacuums floors while avoiding obstacles, using an ultrasonic sensor, servo and DC motors.' },
+            { img: 'solemate', title: 'SOLEMATE', type: 'Mobile app', text: 'App concept that uses the Google Gemini API to analyze shoe damage, guide repairs and find nearby cobblers.', role: 'Frontend Developer' },
+            { img: 'campus-network', title: 'Campus Network Design', type: 'Networking', text: 'Simulated three-building campus network with VLANs, multi-area OSPF, ACLs, DHCP snooping and port security.' },
+            { img: 'solar', title: 'Portable Solar Power Bank', type: 'Energy', year: '2025', text: 'Five 5V panels and a 5200mAh Li-ion battery with stable 5V USB output. Charged a phone from 70% to 100% in 1 h 41 min.' },
+            { img: 'led-matrix', title: 'LED Matrix 5x5', type: 'Electronics', text: 'ESP32-driven LED matrix that displays scrolling names letter by letter.' },
+            { img: 'smart-waste', title: 'Smart Waste Sorting Machine', type: 'Green tech', year: '2025', text: 'Proposed AI machine that separates organic and inorganic waste, then shreds it for recycling.' },
+            { img: 'commutecare', title: 'CommuteCare', type: 'UI/UX', year: '2025', text: 'Feature concept for KAI Commuter that shows carriage crowding and available priority seats in real time.' },
+            { img: 'parking', title: 'Intelligent Parking System', type: 'Algorithms', text: "Concept that uses license plate recognition and Dijkstra's algorithm to guide drivers to the nearest empty spot." },
+            { img: 'bbw', title: 'BBW Finance Tracker', type: 'Software', year: '2025', text: 'App for recording income, expenses and savings goals without linking a bank account.' },
+            { img: 'balikinbox', title: 'BALIKINBOX', type: 'Green business', text: 'Deposit-based stainless steel packaging concept for food delivery, backed by a survey of 100 respondents.' },
+            { img: 'propostack', title: 'PropoStack', type: 'Platform concept', text: 'Platform concept offering verified proposal templates and competition references for students.' },
+            { img: 'wetv', title: 'WeTV Marketing Plan', type: 'Case study', text: "Marketing strategy case study to grow WeTV's audience in Indonesia." }
+        ];
+
+        const CERTS = [
+            { icon: 'fa-plane-up', title: 'Small Unmanned Aircraft System: Remote Pilot', org: 'Federasi Aero Sport Indonesia, Komite UAV-Drone', meta: 'Feb 2026 to Feb 2028', extra: 'ID 77.26.0010/BRP/N/2026' },
+            { icon: 'fa-chart-line', title: 'XCelerate Data Science', org: 'Universitas Indonesia', meta: 'Sep 2024' },
+            { icon: 'fa-brain', title: 'AI Fundamentals for Non-Data Scientists', org: 'University of Pennsylvania', meta: 'Nov 2023' },
+            { icon: 'fa-code', title: 'Practical Python for AI', org: 'KAIST', meta: 'Sep 2023' },
+            { icon: 'fa-drum', title: 'Drum Exam Grade 3', org: 'RSL Awards', meta: 'Mar 2021', extra: 'Passed with Distinction' }
+        ];
+
         const AWARDS = [
             { date: '2026-12-10', result: 'Good Design Indonesia Award', event: 'Good Design Indonesia', org: 'Ministry of Trade, Republic of Indonesia', level: 'national', place: 'special' },
             { date: '2026-12-10', result: '2nd Place', event: 'IoT Design & Application Expo', org: 'BINUS University × Stuttgart Media University, Germany', level: 'university', place: 2 },
@@ -1131,6 +1181,50 @@
         filterBtns.forEach(b => b.addEventListener('click', () => { paintFilters(b.dataset.filter); renderAwards(b.dataset.filter); }));
         paintFilters('all');
         renderAwards('all');
+
+        /* =========================================================
+           MORE BUILDS + CERTIFICATIONS
+           ========================================================= */
+        const buildGrid = $('#build-grid'), buildToggle = $('#build-toggle');
+        BUILDS.forEach((b, i) => {
+            const li = el('li', 'panel spot spot-fill lift rounded-2xl overflow-hidden flex flex-col');
+            li.classList.toggle('hidden', i >= BUILDS_SHOWN);
+            const img = el('img', 'w-full aspect-[8/5] object-cover border-b b-line');
+            img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 500;
+            img.alt = ''; img.src = `./images/builds/${b.img}.webp`;
+            const body = el('div', 'p-5');
+            body.append(
+                el('p', 'label !text-[10px] t-muted', [b.type, b.year].filter(Boolean).join(' · ')),
+                el('h3', 'mt-2 text-lg font-semibold t-strong leading-snug', b.title),
+                el('p', 'mt-2 text-sm t-body leading-relaxed', b.text)
+            );
+            if (b.role) body.append(el('p', 'mt-3 text-xs t-accent', b.role));
+            li.append(img, body);
+            buildGrid.append(li);
+        });
+        const paintBuilds = open => {
+            [...buildGrid.children].forEach((li, i) => { li.classList.toggle('hidden', !open && i >= BUILDS_SHOWN); });
+            buildToggle.setAttribute('aria-expanded', String(open));
+            buildToggle.textContent = open ? 'Show fewer' : `Show all ${BUILDS.length} builds`;
+        };
+        buildToggle.addEventListener('click', () => {
+            const open = buildToggle.getAttribute('aria-expanded') !== 'true';
+            paintBuilds(open);
+            if (!open) buildToggle.scrollIntoView({ block: 'center' });
+        });
+        paintBuilds(false);
+
+        CERTS.forEach(c => {
+            const li = el('li', 'panel spot spot-fill lift rounded-xl p-4 sm:p-5 flex gap-4');
+            const badge = el('span', 'grid place-items-center shrink-0 w-11 h-11 rounded-full border t-accent c-accent');
+            badge.append(el('i', `fa-solid ${c.icon}`));
+            const body = el('div', 'min-w-0 flex-1');
+            body.append(el('h3', 'font-semibold t-strong leading-snug', c.title), el('p', 'mt-1.5 text-sm t-body', c.org), el('p', 'mt-1 text-xs t-faint', c.meta));
+            if (c.extra) body.append(el('p', 'mt-1 text-xs t-accent break-words', c.extra));
+            li.append(badge, body);
+            $('#cert-list').append(li);
+        });
+
 
         /* =========================================================
            PROJECT MODAL (hash-routed: /#project/aims)
