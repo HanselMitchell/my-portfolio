@@ -202,6 +202,9 @@
         /* Buttons */
         .btn-metal { background: var(--btn); color: var(--btn-t); border: 1px solid var(--btn-b); box-shadow: var(--btn-shadow); }
         .btn-metal:hover { filter: brightness(1.04) saturate(1.1); }
+        .build-row { scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--chip-b) transparent; }
+        .build-row > li { scroll-snap-align: start; }
+        #build-panel[hidden], #build-nav[hidden] { display: none; }
         .press { transition: transform .15s ease, filter .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease; }
         .press:active { transform: scale(.97); }
 
@@ -465,16 +468,18 @@
                     </article>
                 </div>
 
-                <!-- More builds: rendered from BUILDS in the script below -->
-                <div class="flex items-end justify-between gap-6 mt-16 mb-8 reveal">
-                    <div>
-                        <h2 class="label t-body">More builds</h2>
-                        <p class="mt-3 max-w-lg text-sm t-faint">Prototypes, concepts and coursework across hardware, software and networks.</p>
+                <!-- More builds: collapsed by default, one sideways-scrolling row. Rendered from BUILDS in the script below -->
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4 reveal">
+                    <button type="button" id="build-toggle" aria-controls="build-panel" aria-expanded="false" class="press inline-flex items-center gap-3 px-5 py-2.5 rounded-full text-sm border b-line t-body h-strong transition-colors">
+                        <span id="build-toggle-text">See more builds</span> <i id="build-toggle-icon" class="fa-solid fa-chevron-down text-[10px] transition-transform" aria-hidden="true"></i>
+                    </button>
+                    <div id="build-nav" class="flex gap-2" hidden>
+                        <button type="button" id="build-prev" aria-label="Previous builds" class="press grid place-items-center w-10 h-10 rounded-full border b-line t-body h-strong disabled:opacity-30"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i></button>
+                        <button type="button" id="build-next" aria-label="Next builds" class="press grid place-items-center w-10 h-10 rounded-full border b-line t-body h-strong disabled:opacity-30"><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></button>
                     </div>
                 </div>
-                <ul id="build-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5"></ul>
-                <div class="mt-8 flex justify-center">
-                    <button type="button" id="build-toggle" aria-controls="build-grid" aria-expanded="false" class="press px-5 py-2.5 rounded-full text-sm border b-line t-body h-strong transition-colors"></button>
+                <div id="build-panel" hidden>
+                    <ul id="build-grid" tabindex="0" aria-label="More builds" class="build-row mt-3 flex gap-4 lg:gap-5 overflow-x-auto pt-2 pb-5"></ul>
                 </div>
                 <noscript><p class="t-muted">Enable JavaScript to see more builds.</p></noscript>
             </div>
@@ -956,8 +961,7 @@
         // level: international | national | university
         // place: 1 | 2 | 'fav' | 'special' | 'finalist' | 'medal'
         // date: 'YYYY-MM-DD', or 'YYYY' when only the year is known
-        /* More builds. The first BUILDS_SHOWN show by default; images are 800x500 webp in ./images/builds/ */
-        const BUILDS_SHOWN = 8;
+        /* More builds, shown in one scrolling row; images are 800x500 webp in ./images/builds/ */
         const BUILDS = [
             { img: 'linksar', title: 'LinkSAR', type: 'Search & rescue', year: '2025', text: 'Proposed portable communication device that keeps rescue teams connected without cell towers, using a Raspberry Pi, software-defined radio and a self-healing mesh.', role: 'Team Leader' },
             { img: 'triage-doc', title: 'Triage-Doc', type: 'Health tech', year: '2025', text: 'Triage prototype for GEMASTIK XVIII that combines vital-sign sensors, an ESP-CAM and AI to suggest patient priority on a web dashboard. Custom PCB and 3D-printed casing.' },
@@ -1319,9 +1323,9 @@
            MORE BUILDS + CERTIFICATIONS
            ========================================================= */
         const buildGrid = $('#build-grid'), buildToggle = $('#build-toggle');
-        BUILDS.forEach((b, i) => {
-            const li = el('li', 'panel spot spot-fill lift rounded-2xl overflow-hidden flex flex-col');
-            li.classList.toggle('hidden', i >= BUILDS_SHOWN);
+        const buildPrev = $('#build-prev'), buildNext = $('#build-next');
+        BUILDS.forEach(b => {
+            const li = el('li', 'panel spot spot-fill lift rounded-2xl overflow-hidden flex flex-col shrink-0 w-[16.5rem] sm:w-[18.5rem]');
             const img = el('img', 'w-full aspect-[8/5] object-cover border-b b-line');
             img.loading = 'lazy'; img.decoding = 'async'; img.width = 800; img.height = 500;
             img.alt = ''; img.src = `./images/builds/${b.img}.webp`;
@@ -1335,16 +1339,24 @@
             li.append(img, body);
             buildGrid.append(li);
         });
-        const paintBuilds = open => {
-            [...buildGrid.children].forEach((li, i) => { li.classList.toggle('hidden', !open && i >= BUILDS_SHOWN); });
-            buildToggle.setAttribute('aria-expanded', String(open));
-            buildToggle.textContent = open ? 'Show fewer' : `Show all ${BUILDS.length} builds`;
+        const paintBuildNav = () => {
+            buildPrev.disabled = buildGrid.scrollLeft < 4;
+            buildNext.disabled = buildGrid.scrollLeft + buildGrid.clientWidth > buildGrid.scrollWidth - 4;
         };
-        buildToggle.addEventListener('click', () => {
-            const open = buildToggle.getAttribute('aria-expanded') !== 'true';
-            paintBuilds(open);
-            if (!open) buildToggle.scrollIntoView({ block: 'center' });
-        });
+        const paintBuilds = open => {
+            $('#build-panel').hidden = !open;
+            $('#build-nav').hidden = !open;
+            buildToggle.setAttribute('aria-expanded', String(open));
+            $('#build-toggle-text').textContent = open ? 'Hide more builds' : `See ${BUILDS.length} more builds`;
+            $('#build-toggle-icon').classList.toggle('rotate-180', open);
+            if (open) paintBuildNav();
+        };
+        const slideBuilds = dir => buildGrid.scrollBy({ left: dir * buildGrid.clientWidth * .85, behavior: reduceMotion ? 'auto' : 'smooth' });
+        buildToggle.addEventListener('click', () => paintBuilds(buildToggle.getAttribute('aria-expanded') !== 'true'));
+        buildPrev.addEventListener('click', () => slideBuilds(-1));
+        buildNext.addEventListener('click', () => slideBuilds(1));
+        buildGrid.addEventListener('scroll', paintBuildNav, { passive: true });
+        window.addEventListener('resize', paintBuildNav);
         paintBuilds(false);
 
         CERTS.forEach(c => {
