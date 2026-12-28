@@ -202,6 +202,12 @@
         /* Buttons */
         .btn-metal { background: var(--btn); color: var(--btn-t); border: 1px solid var(--btn-b); box-shadow: var(--btn-shadow); }
         .btn-metal:hover { filter: brightness(1.04) saturate(1.1); }
+        /* Roles still held: accent bar, coloured date and a filled "Present" pill */
+        .is-now { position: relative; }
+        .is-now::before { content: ""; position: absolute; left: -12px; top: 1.35rem; bottom: 1.35rem; width: 3px; border-radius: 3px; background: var(--accent-t); }
+        .now-date { color: var(--accent-t); font-weight: 600; }
+        .now-pill { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .5rem; border-radius: 9999px; background: var(--accent-t); color: rgb(var(--bg-rgb)); font-family: Inter, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+        .now-pill::before { content: ""; width: 5px; height: 5px; border-radius: 9999px; background: currentColor; }
         .build-row { scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--chip-b) transparent; }
         .build-row > li { scroll-snap-align: start; }
         #build-panel[hidden], #build-nav[hidden] { display: none; }
@@ -511,24 +517,24 @@
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Offer accepted. Joining the automation engineering team in February 2027.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Oct 2026 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Oct 2026 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">blu Ambassador</h3>
                                     <p class="text-sm t-accent">PT Bank Central Asia Tbk (BCA)</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Campus ambassador for blu, the BCA Group's digital banking app.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Dec 2025 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Dec 2025 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Research Ambassador</h3>
                                     <p class="text-sm t-accent">BINUS University</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Run campus campaigns that bring undergraduates into faculty-led research, and work with faculty on cross-disciplinary studies.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Sep 2025 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Sep 2025 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Part-Time Research Assistant</h3>
                                     <p class="text-sm t-accent">BINUS Maker Innovation Space</p>
@@ -543,16 +549,16 @@
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Triaged and fixed 50+ bugs on a production company website, including cross-browser rendering issues.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Feb 2025 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Feb 2025 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Assembly Technician</h3>
                                     <p class="text-sm t-accent">IEEE BINUS</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Hand-soldered and debugged 15+ custom multi-layer PCBs for competition builds with zero board failures. Every assigned build reached competition day fully operational.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">2024 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">2024 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Freelance Drum Instructor</h3>
                                     <p class="text-sm t-accent">Self-employed</p>
@@ -580,32 +586,32 @@
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Led a committee of 150+ to run a robotics competition with 743 participants in 328 teams from 19 provinces, across eight categories including sumo, soccer and line-follower robots, creative robotics and AIoT innovation.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Feb 2026 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Feb 2026 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">PIC of Competition</h3>
                                     <p class="text-sm t-accent">HIMTEK BINUS, Computer Engineering Student Association</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Curate national competition listings for 40 department members, and arranged travel and logistics for 3 major external engineering events.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Jan 2026 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Jan 2026 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Founder &amp; President</h3>
                                     <p class="text-sm t-accent">BINUS Robotics &amp; AI Network</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Founded a student organization for robotics and applied AI. Set its research roadmap and run the pipeline that sends teams to regional and national competitions.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Jan 2026 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Jan 2026 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Founder &amp; President</h3>
                                     <p class="text-sm t-accent">re:Search BINUS</p>
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Founded and lead a student organization at BINUS Kemanggisan focused on research, career advancement and student development.</p>
                                 </div>
                             </li>
-                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
-                                <p class="font-mono text-xs t-faint pt-1">Apr 2023 &ndash; now</p>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Apr 2023 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
                                     <h3 class="t-strong font-semibold text-lg">Founder &amp; Project Manager</h3>
                                     <p class="text-sm t-accent">Trashly Indonesia</p>
