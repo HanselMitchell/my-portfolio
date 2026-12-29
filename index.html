@@ -946,6 +946,8 @@
                             <div class="space-y-8 text-[15px] leading-relaxed t-muted">
                                 <section><h3 class="label t-faint mb-3">The problem</h3><p id="pm-problem"></p></section>
                                 <section><h3 class="label t-faint mb-3">What we built</h3><p id="pm-build"></p></section>
+                                <section><h3 class="label t-faint mb-3">Results</h3><p id="pm-results"></p></section>
+                                <section><h3 class="label t-faint mb-3">Status</h3><p id="pm-status"></p></section>
                                 <section><h3 class="label t-faint mb-3">My contribution</h3><p id="pm-contribution"></p></section>
                                 <section class="border-l-2 pl-4" style="border-color: var(--chip-b)"><h3 class="label t-faint mb-3">What I learned</h3><p id="pm-learning" class="t-body"></p></section>
                             </div>
@@ -954,6 +956,11 @@
                                 <div id="pm-links" class="flex flex-col gap-2"></div>
                             </aside>
                         </div>
+                        <section id="pm-media" class="mt-12">
+                            <h3 class="label t-faint mb-4">Photos &amp; demo</h3>
+                            <div id="pm-video"></div>
+                            <ul id="pm-gallery" class="grid sm:grid-cols-2 gap-4"></ul>
+                        </section>
                         <nav class="mt-12 pt-6 border-t b-line flex items-center justify-between gap-4 text-sm" aria-label="Other projects">
                             <button id="pm-prev" type="button" class="press inline-flex items-center gap-2 t-muted h-strong text-left"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i><span></span></button>
                             <button id="pm-next" type="button" class="press inline-flex items-center gap-2 t-muted h-strong text-right"><span></span><i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i></button>
@@ -1052,12 +1059,22 @@
             { date: '2018-05', result: 'Best Character 2018', event: 'Student character award', org: 'SDK PENABUR Harapan Indah', level: 'school', place: 'special' }
         ];
 
+        /* Case studies. Optional fields are hidden when missing:
+           results, status, contribution, learning,
+           video: { src, poster, caption }, gallery: [{ src, alt, caption }],
+           links: { demo, paper, github, docs }, demoLabel */
+        const LINK_TYPES = [
+            ['demo', 'fa-solid fa-arrow-up-right-from-square', 'Live demo'],
+            ['paper', 'fa-solid fa-file-lines', 'Paper'],
+            ['github', 'fa-brands fa-github', 'GitHub'],
+            ['docs', 'fa-brands fa-google-drive', 'Documentation']
+        ];
         const PROJECTS = {
             pantarau: {
                 kicker: 'P/01 · Robotics · Environmental monitoring', title: 'PANTARAU',
                 subtitle: 'Low-cost unmanned surface vessel for sedimentation surveys and semi-automated waste collection.',
                 role: 'Project Manager & IoT Engineer', team: 'Team project', events: [],
-                image: './images/pantarau1.webp',
+                image: './images/pantarau1.webp', imageAlt: 'PANTARAU, a small unmanned survey catamaran',
                 metrics: [
                     { value: 'up to 95%', label: 'lower survey cost vs. manned vessels' },
                     { value: '2-in-1', label: 'depth mapping + waste skimming per run' },
@@ -1068,14 +1085,14 @@
                 contribution: 'Led the team from schematic to field trial. Designed the ESP32 control board and sensor integration, wrote the telemetry firmware, and ran sensor calibration on open water.',
                 learning: 'Water breaks assumptions that hold on the bench. Sonar drifts with turbulence, GPS jitters at low speed, and the cellular link drops. Building filtering and retry logic in from day one is what made the field trials work.',
                 stack: ['ESP32', 'Custom PCB', 'IP68 ultrasonic sonar', 'GPS NEO-6M', 'GY-511 compass', 'SIM800L GSM', 'Firebase'],
-                links: [{ url: 'https://drive.google.com/drive/folders/1mrL9YuUGdcmwX-Zbfbmd94bm-tokOU7F?usp=drive_link', icon: 'fa-brands fa-google-drive', label: 'Documentation' }]
+                links: { docs: 'https://drive.google.com/drive/folders/1mrL9YuUGdcmwX-Zbfbmd94bm-tokOU7F?usp=drive_link' }
             },
             aims: {
                 kicker: 'P/02 · Healthcare IoT', title: 'AIMS',
                 subtitle: 'Smart infusion and patient vital-signs monitoring with spoken alerts at the nurse station.',
                 role: 'Project Manager & IoT Engineer', team: 'Team project',
                 events: ['Paper · We Are Student Conference 2026', 'ERIC UNJ 2025 · 1st Place'],
-                image: './images/aims1.webp',
+                image: './images/aims1.webp', imageAlt: 'AIMS smart infusion monitor',
                 metrics: [
                     { value: '100%', label: 'drip detection success rate' },
                     { value: '99.37%', label: 'load-cell calibration precision' },
@@ -1086,13 +1103,13 @@
                 contribution: 'Led the project and owned the device side: ESP32-C3 firmware, sensor integration, and the calibration routine behind the 99.37% weight precision.',
                 learning: 'In clinical settings, edge cases are the main design problem. Sensor noise, a patient shifting position or a bumped stand all have to be handled before an alert can be trusted. Alerts also have to be designed around what a busy nurse can act on immediately.',
                 stack: ['ESP32-C3', 'HX711 load cell', 'LM393 optocoupler', 'MAX30102', 'MCP9808', 'Web dashboard', 'Text-to-speech'],
-                links: [{ url: 'https://drive.google.com/drive/folders/1Gn80snAqpBucLcFhv-HIGnoVIca_-bj0?usp=drive_link', icon: 'fa-brands fa-google-drive', label: 'Documentation' }]
+                links: { docs: 'https://drive.google.com/drive/folders/1Gn80snAqpBucLcFhv-HIGnoVIca_-bj0?usp=drive_link' }
             },
             nusa: {
                 kicker: 'P/03 · Educational research · Game design', title: 'Nusa Kultura',
                 subtitle: 'A strategy board game for teaching Indonesian cultural heritage, tested with a pre/post study.',
                 role: 'Game Designer & Researcher', team: 'Team project', events: [],
-                image: './images/nusakultura1.webp',
+                image: './images/nusakultura1.webp', imageAlt: 'Nusa Kultura board game',
                 metrics: [
                     { value: '14.67 → 21.33', label: 'mean score, pre-test to post-test' },
                     { value: 'p < 0.001', label: 'paired-sample t-test' },
@@ -1103,13 +1120,13 @@
                 contribution: 'Designed the core mechanics and rules, balanced the card decks, laid out the board, and ran the pre/post evaluation and statistical analysis.',
                 learning: 'A game only teaches if learning is the winning strategy. Balancing for fun and for retention at the same time took several playtest cycles. The paired t-test kept "players enjoyed it" separate from "players learned something".',
                 stack: ['Game mechanics', 'Hex-map design', 'Card balancing', 'Pre/post test design', 'Paired t-test'],
-                links: [{ url: 'https://drive.google.com/drive/folders/1F0Wn5Yn_iR2TPrVtLLnjWPC-OoPoDEEG?usp=sharing', icon: 'fa-brands fa-google-drive', label: 'Documentation' }]
+                links: { docs: 'https://drive.google.com/drive/folders/1F0Wn5Yn_iR2TPrVtLLnjWPC-OoPoDEEG?usp=sharing' }
             },
             aspur: {
                 kicker: 'P/04 · Embedded AI · Smart home', title: 'ASPUR',
                 subtitle: 'Asisten Dapur: a voice-driven kitchen assistant that turns what is in your fridge into a recipe.',
                 role: 'Project Manager & Embedded Systems Engineer', team: 'Team project', events: [],
-                image: './images/aspur1.webp',
+                image: './images/aspur1.webp', imageAlt: 'ASPUR voice-driven kitchen assistant',
                 metrics: [
                     { value: 'Raspberry Pi 4', label: 'on-device speech pipeline' },
                     { value: '150 tokens', label: 'response cap for spoken output' },
@@ -1120,7 +1137,7 @@
                 contribution: 'Led the project and built the device software: the Python speech-recognition loop, prompt design, API integration, and the response-length tuning that keeps answers short enough to follow by ear.',
                 learning: 'An LLM inside a physical product is mostly an interface problem. Response length, latency and recovery from a misheard ingredient mattered more than model choice. Keeping the pipeline light enough for the Pi was its own optimization exercise.',
                 stack: ['Raspberry Pi 4', 'Python', 'Google Speech Recognition', 'OpenRouter API', 'DeepSeek', 'Text-to-speech', 'LCD'],
-                links: [{ url: 'https://drive.google.com/drive/folders/1oAq5-AW3JsVbrKyxijgfngX_rjI-VuzM?usp=drive_link', icon: 'fa-brands fa-google-drive', label: 'Documentation' }]
+                links: { docs: 'https://drive.google.com/drive/folders/1oAq5-AW3JsVbrKyxijgfngX_rjI-VuzM?usp=drive_link' }
             }
         };
         const ORDER = Object.keys(PROJECTS);
@@ -1411,11 +1428,12 @@
            PROJECT MODAL (hash-routed: /#project/aims)
            ========================================================= */
         const modal = $('#project-modal'), scroller = $('#pm-scroll'), frame = $('#pm-frame'), closeBtn = $('#pm-close');
+        const behind = [$('body > header'), $('#main'), $('body > footer')];
         let lastFocus = null, pushed = false;
 
         function render(id) {
             const p = PROJECTS[id];
-            const img = $('#pm-image'); img.src = p.image; img.alt = p.title + ' project cover';
+            const img = $('#pm-image'); img.src = p.image; img.alt = p.imageAlt;
             $('#pm-kicker').textContent = p.kicker;
             $('#pm-title').textContent = p.title;
             $('#pm-subtitle').textContent = p.subtitle;
@@ -1426,18 +1444,39 @@
                 s.append(el('i', ev.startsWith('Paper') ? 'fa-solid fa-file-lines' : 'fa-solid fa-trophy'), document.createTextNode(ev));
                 return s;
             }));
-            ['problem', 'build', 'contribution', 'learning'].forEach(k => { $('#pm-' + k).textContent = p[k]; });
+            ['problem', 'build', 'results', 'status', 'contribution', 'learning'].forEach(k => {
+                const n = $('#pm-' + k);
+                n.textContent = p[k] || ''; n.parentElement.hidden = !p[k];
+            });
             $('#pm-metrics').replaceChildren(...p.metrics.map((m, i) => {
                 const c = el('div', 'p-4 sm:p-5 s-soft b-line ' + (i === 0 ? 'border-r' : i === 1 ? 'sm:border-r' : 'col-span-2 sm:col-span-1 border-t sm:border-t-0'));
                 c.append(el('p', 'text-xl sm:text-2xl font-light t-strong', m.value), el('p', 'mt-1 text-xs t-muted leading-snug', m.label));
                 return c;
             }));
             $('#pm-stack').replaceChildren(...p.stack.map(s => el('li', 'px-2 py-1 rounded border b-line t-body', s)));
-            $('#pm-links').replaceChildren(...p.links.map(l => {
-                const a = el('a', 'press inline-flex items-center justify-center gap-2 px-4 py-3 btn-metal text-[11px] font-semibold tracking-[0.18em] uppercase');
-                a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
-                a.append(el('i', l.icon), document.createTextNode(l.label));
+            $('#pm-links').replaceChildren(...LINK_TYPES.filter(([k]) => p.links && p.links[k]).map(([k, icon, label]) => {
+                const a = el('a', 'press inline-flex items-center justify-center gap-2 px-4 py-3 btn-metal text-[11px] font-semibold tracking-[0.18em] uppercase text-center');
+                a.href = p.links[k]; a.target = '_blank'; a.rel = 'noopener';
+                const mark = el('i', icon); mark.setAttribute('aria-hidden', 'true');
+                a.append(mark, document.createTextNode(k === 'demo' && p.demoLabel || label));
                 return a;
+            }));
+            $('#pm-media').hidden = !p.video && !(p.gallery || []).length;
+            $('#pm-video').replaceChildren(...(p.video ? [p.video] : []).map(v => {
+                const fig = el('figure', 'mb-4');
+                const vid = el('video', 'w-full aspect-video rounded-xl border b-line bg-ink-950');
+                vid.controls = true; vid.preload = 'none'; vid.playsInline = true; vid.muted = true;
+                vid.poster = v.poster; vid.src = v.src; vid.setAttribute('aria-label', v.caption);
+                fig.append(vid, el('figcaption', 'mt-2 text-xs t-faint', v.caption));
+                return fig;
+            }));
+            $('#pm-gallery').replaceChildren(...(p.gallery || []).map(g => {
+                const li = el('li'), fig = el('figure');
+                const im = el('img', 'w-full aspect-[4/3] object-cover rounded-xl border b-line');
+                im.loading = 'lazy'; im.decoding = 'async'; im.width = 960; im.height = 720; im.alt = g.alt; im.src = g.src;
+                fig.append(im, el('figcaption', 'mt-2 text-xs t-faint', g.caption));
+                li.append(fig);
+                return li;
             }));
             const i = ORDER.indexOf(id);
             const prev = ORDER[(i - 1 + ORDER.length) % ORDER.length], next = ORDER[(i + 1) % ORDER.length];
@@ -1450,8 +1489,9 @@
             if (!PROJECTS[id]) return;
             const wasOpen = !modal.classList.contains('hidden');
             render(id);
-            if (wasOpen) return;
+            if (wasOpen) { closeBtn.focus({ preventScroll: true }); return; }
             lastFocus = document.activeElement;
+            behind.forEach(n => { n.inert = true; });
             const sb = window.innerWidth - document.documentElement.clientWidth;
             document.body.style.overflow = 'hidden';
             if (sb > 0) document.body.style.paddingRight = sb + 'px';
@@ -1463,6 +1503,8 @@
         function hide() {
             if (modal.classList.contains('hidden')) return;
             modal.classList.remove('is-open');
+            $$('video', modal).forEach(v => v.pause());
+            behind.forEach(n => { n.inert = false; });
             const done = () => {
                 modal.classList.add('hidden');
                 document.body.style.overflow = ''; document.body.style.paddingRight = '';
@@ -1492,10 +1534,11 @@
         document.addEventListener('keydown', e => {
             if (modal.classList.contains('hidden')) return;
             if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+            if (e.target.closest && e.target.closest('video') && e.key !== 'Tab') return; // arrows seek the video
             if (e.key === 'ArrowRight') { $('#pm-next').click(); return; }
             if (e.key === 'ArrowLeft') { $('#pm-prev').click(); return; }
             if (e.key === 'Tab') {
-                const f = $$('a[href], button:not([disabled])', modal).filter(n => n.offsetParent !== null);
+                const f = $$('a[href], button:not([disabled]), video[controls]', modal).filter(n => n.offsetParent !== null);
                 if (!f.length) return;
                 if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
                 else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
