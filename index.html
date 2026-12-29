@@ -570,6 +570,14 @@
                                     <p class="mt-2 text-sm t-muted leading-relaxed">Led a committee of 150+ to run a robotics competition with 743 participants in 328 teams from 19 provinces, across eight categories including sumo, soccer and line-follower robots, creative robotics and AIoT innovation.</p>
                                 </div>
                             </li>
+                            <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="font-mono text-xs t-faint pt-1">Dec 2026</p>
+                                <div>
+                                    <h3 class="t-strong font-semibold text-lg">Judge, Creative Innovation</h3>
+                                    <p class="text-sm t-accent">BINUS Robotics Cup 2026</p>
+                                    <p class="mt-2 text-sm t-muted leading-relaxed">Judged the Elementary and Junior High categories.</p>
+                                </div>
+                            </li>
                             <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
                                 <p class="now-date font-mono text-xs pt-1">Feb 2026 &ndash; <span class="now-pill">Present</span></p>
                                 <div>
@@ -661,6 +669,14 @@
                         </ol>
 
                         <ol id="panel-vol" role="tabpanel" aria-labelledby="tab-vol" class="exp-panel divide-y d-line" hidden>
+                            <li class="is-now py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
+                                <p class="now-date font-mono text-xs pt-1">Jul 2025 &ndash; <span class="now-pill">Present</span></p>
+                                <div>
+                                    <h3 class="t-strong font-semibold text-lg">Teach For Indonesia</h3>
+                                    <p class="text-sm t-accent">Volunteer</p>
+                                    <p class="mt-2 text-sm t-muted leading-relaxed">Planted tree seedlings at SDN 04 Jakarta.</p>
+                                </div>
+                            </li>
                             <li class="py-5 grid sm:grid-cols-[9.5rem_1fr] gap-x-6 gap-y-1">
                                 <p class="font-mono text-xs t-faint pt-1">2026</p>
                                 <div>
@@ -797,6 +813,7 @@
                         <button type="button" data-filter="international" class="award-filter press px-3.5 py-1.5 rounded-full text-xs border">International <span class="opacity-60 font-mono" data-count="international"></span></button>
                         <button type="button" data-filter="national" class="award-filter press px-3.5 py-1.5 rounded-full text-xs border">National <span class="opacity-60 font-mono" data-count="national"></span></button>
                         <button type="button" data-filter="university" class="award-filter press px-3.5 py-1.5 rounded-full text-xs border">University <span class="opacity-60 font-mono" data-count="university"></span></button>
+                        <button type="button" data-filter="school" class="award-filter press px-3.5 py-1.5 rounded-full text-xs border">School <span class="opacity-60 font-mono" data-count="school"></span></button>
                     </div>
                 </div>
                 <div id="award-groups" class="space-y-10" aria-live="polite"></div>
@@ -807,6 +824,8 @@
                     <h2 class="label t-body">Licenses &amp; certifications</h2>
                 </div>
                 <ul id="cert-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></ul>
+                <h3 class="label t-faint mt-10 mb-5">Lab training</h3>
+                <ul id="lab-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></ul>
                 <noscript><p class="t-muted">Enable JavaScript to see the list of certifications.</p></noscript>
             </div>
         </section>
@@ -952,7 +971,7 @@
         /* =========================================================
            DATA
            ========================================================= */
-        // level: international | national | university
+        // level: international | national | university | provincial | school
         // place: 1 | 2 | 'fav' | 'special' | 'finalist' | 'medal'
         // date: 'YYYY-MM-DD', or 'YYYY' when only the year is known
         /* More builds, shown in one scrolling row; images are 800x500 webp in ./images/builds/ */
@@ -984,15 +1003,25 @@
             { icon: 'fa-drum', title: 'Drum Exam Grade 3', org: 'RSL Awards', meta: 'Mar 2021', extra: 'Passed with Distinction' }
         ];
 
+        const LAB_TRAINING = [
+            { icon: 'fa-fire-burner', title: 'Epilog Laser Cut', org: 'BINUS University', meta: 'Jun 2025' },
+            { icon: 'fa-temperature-high', title: 'SMD Reflow Oven', org: 'BINUS University', meta: 'May 2025' },
+            { icon: 'fa-pen-ruler', title: 'PCB Engraver', org: 'BINUS University', meta: 'Dec 2024' },
+            { icon: 'fa-cube', title: '3D Printing', org: 'BINUS University', meta: 'Nov 2024' },
+            { icon: 'fa-microchip', title: 'PCB Making & Technical', org: 'BINUS University', meta: 'Oct 2024' }
+        ];
+
         const AWARDS = [
             { date: '2026-12-10', result: 'Good Design Indonesia Award', event: 'Good Design Indonesia', org: 'Ministry of Trade, Republic of Indonesia', level: 'national', place: 'special' },
-            { date: '2026-12-10', result: '2nd Place', event: 'IoT Design & Application Expo', org: 'BINUS University × Stuttgart Media University, Germany', level: 'university', place: 2 },
+            { date: '2026-12-10', result: '2nd Place', extra: 'RoboGrid Inspect', event: 'SPE (System Project Engineering) Expo, CEAFO 2026', org: 'BINUS University', level: 'university', place: 2 },
+            { date: '2026-12', result: 'Finalist', event: 'APICTA Awards 2026', org: '', level: 'international', place: 'finalist' },
             { date: '2026-11-12', result: '1st Place', extra: 'Special Award: Silver Award, Best Content', event: 'Hackathon Maju On', org: '', level: 'national', place: 1 },
             { date: '2026-11-10', result: '2nd Place', event: 'Developer Day', org: '', level: 'national', place: 2 },
             { date: '2026-11-08', result: '1st Place', event: 'Recursion', org: 'Universitas Hasanuddin', level: 'national', place: 1 },
             { date: '2026-10-15', result: 'Special Award: 2nd, Technical Quality & Execution', event: 'Innovation 4 Force', org: '', level: 'international', place: 'special' },
             { date: '2026-10-10', result: '1st Place', event: 'GLANCE Competition (SPSS)', org: 'BINUS University', level: 'national', place: 1 },
             { date: '2026-10-03', result: '1st Place', event: 'HOLOGY 9.0', org: 'Universitas Brawijaya', level: 'national', place: 1 },
+            { date: '2026-09', result: 'Top 50 Finalist', event: 'MAPID WebGIS Competition 2026', org: '', level: 'national', place: 'finalist' },
             { date: '2026-09-29', result: '1st Place', event: 'IPB Mathematics Challenge', org: 'IPB University', level: 'national', place: 1 },
             { date: '2026-09-28', result: '1st Place', event: 'Electrical Engineering in Action', org: '', level: 'national', place: 1 },
             { date: '2026-09-26', result: '1st Place', event: 'Zaiku MakerLab Festival', org: '', level: 'national', place: 1 },
@@ -1016,7 +1045,11 @@
             { date: '2022', result: "Bronze Medal", event: 'American Mathematics Olympiad (AMO)', org: 'SIMCC', level: 'international', place: 'medal' },
             { date: '2022-01', result: "Bronze Medal", event: 'ORC VI (Mathematics)', org: 'Rihand Creative', level: 'national', place: 'medal' },
             { date: '2021-12', result: "Bronze Medal", event: 'Big Bay Bei Mathematical Olympiad, Heat Round', org: 'OCEC', level: 'international', place: 'medal' },
-            { date: '2021-03', result: "Silver Medal", event: 'OMNAS 10 (Mathematics), Province Level', org: 'EEC', level: 'provincial', place: 'medal' }
+            { date: '2021-03', result: "Silver Medal", event: 'OMNAS 10 (Mathematics), Province Level', org: 'EEC', level: 'provincial', place: 'medal' },
+            { date: '2024-05', result: 'Highest Score in Compulsory Mathematics', event: 'Final School Assessment', org: 'SMAK PENABUR Harapan Indah', level: 'school', place: 'special' },
+            { date: '2020-06', result: 'Bronze Medal', event: 'International Kangaroo Mathematics Contest', org: 'AKSF', level: 'international', place: 'medal' },
+            { date: '2020-04', result: 'Bronze Award', event: 'Singapore and Asian Schools Math Olympiad (SASMO)', org: 'SIMCC', level: 'international', place: 'medal' },
+            { date: '2018-05', result: 'Best Character 2018', event: 'Student character award', org: 'SDK PENABUR Harapan Indah', level: 'school', place: 'special' }
         ];
 
         const PROJECTS = {
@@ -1134,7 +1167,8 @@
             first: AWARDS.filter(isFirst).length,
             international: AWARDS.filter(a => a.level === 'international').length,
             national: AWARDS.filter(a => a.level === 'national').length,
-            university: AWARDS.filter(a => a.level === 'university').length
+            university: AWARDS.filter(a => a.level === 'university').length,
+            school: AWARDS.filter(a => a.level === 'school').length
         };
         $$('[data-count]').forEach(n => { n.textContent = COUNTS[n.dataset.count] ?? ''; });
         $$('[data-countup]').forEach(n => {
@@ -1361,7 +1395,7 @@
         window.addEventListener('resize', paintBuildNav);
         paintBuilds(false);
 
-        CERTS.forEach(c => {
+        [[CERTS, '#cert-list'], [LAB_TRAINING, '#lab-list']].forEach(([list, host]) => list.forEach(c => {
             const li = el('li', 'panel spot spot-fill lift rounded-xl p-4 sm:p-5 flex gap-4');
             const badge = el('span', 'grid place-items-center shrink-0 w-11 h-11 rounded-full border t-accent c-accent');
             badge.append(el('i', `fa-solid ${c.icon}`));
@@ -1369,8 +1403,8 @@
             body.append(el('h3', 'font-semibold t-strong leading-snug', c.title), el('p', 'mt-1.5 text-sm t-body', c.org), el('p', 'mt-1 text-xs t-faint', c.meta));
             if (c.extra) body.append(el('p', 'mt-1 text-xs t-accent break-words', c.extra));
             li.append(badge, body);
-            $('#cert-list').append(li);
-        });
+            $(host).append(li);
+        }));
 
 
         /* =========================================================
