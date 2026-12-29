@@ -412,7 +412,7 @@
                         <div class="relative h-full flex flex-col justify-between p-6">
                             <div class="flex items-center justify-between">
                                 <span class="font-mono text-[11px] t-muted">P/02</span>
-                                <span class="text-[11px] px-2.5 py-1 rounded-full border c-accent t-accent backdrop-blur">&minus;95% survey cost</span>
+                                <span class="text-[11px] px-2.5 py-1 rounded-full border c-accent t-accent backdrop-blur">Up to 95% lower survey cost</span>
                             </div>
                             <div>
                                 <h3 class="text-[28px] leading-tight font-semibold t-strong tracking-tight">PANTARAU</h3>
@@ -777,27 +777,11 @@
 
                     <aside class="reveal" style="transition-delay:120ms">
                         <div class="mb-6 pb-4 border-b b-line"><h2 class="label t-body">Journal articles</h2></div>
-                        <ul class="space-y-3">
-                            <li class="panel spot spot-fill lift rounded-xl p-5">
-                                <p class="flex items-center gap-2 label !text-[10px] t-accent"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Journal article</p>
-                                <p class="mt-3 text-[15px] leading-snug t-strong">Explainable Machine Learning for Food Allergen Detection Using Tree-Based Ensembles</p>
-                                <p class="mt-4 text-xs t-faint">Journal of Computer Science and Informatics Engineering</p>
-                            </li>
-                        </ul>
+                        <!-- Rendered from PUBLICATIONS in the script below -->
+                        <ul id="pub-journal" class="space-y-3"></ul>
 
                         <div class="mt-8 mb-6 pb-4 border-b b-line"><h2 class="label t-body">Conference papers</h2></div>
-                        <ul class="space-y-3">
-                            <li class="panel spot spot-fill lift rounded-xl p-5">
-                                <p class="flex items-center gap-2 label !text-[10px] t-accent"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> We Are Student Conference 2026</p>
-                                <p class="mt-3 text-[15px] leading-snug t-strong">Smart Infusion and Vital-Sign Monitoring System with Text-to-Speech Notification for Efficient Patient Care</p>
-                                <button type="button" data-project="aims" class="press relative z-[5] mt-4 inline-flex items-center gap-2 text-xs t-muted h-accent transition-colors">Related build: AIMS <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i></button>
-                            </li>
-                            <li class="panel spot spot-fill lift rounded-xl p-5">
-                                <p class="flex items-center gap-2 label !text-[10px] t-accent"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> We Are Student Conference 2026</p>
-                                <p class="mt-3 text-[15px] leading-snug t-strong">Doughlytics: An Edge-Cloud Integrated IoT Scale and Thermal Sensing System for Quality Control in Artisanal Baking</p>
-                                <p class="mt-4 text-xs t-faint">Load cell + thermal sensing, edge-cloud pipeline</p>
-                            </li>
-                        </ul>
+                        <ul id="pub-conference" class="space-y-3"></ul>
 
                         <div class="mt-8 mb-4 pb-4 border-b b-line"><h2 class="label t-body">Education &amp; scholarships</h2></div>
                         <ul class="panel rounded-xl divide-y d-line">
@@ -1008,6 +992,7 @@
         // date: 'YYYY-MM-DD', or 'YYYY' when only the year is known
         /* More builds, shown in one scrolling row; images are 800x500 webp in ./images/builds/ */
         const BUILDS = [
+            { img: 'doughlytics', project: 'doughlytics', title: 'Doughlytics', type: 'IoT', year: '2026', metric: '0.53 g RMSE, n = 940', text: 'Edge-cloud smart scale and thermal probe for artisan bakeries.', role: 'Co-author' },
             { img: 'linksar', title: 'LinkSAR', type: 'Search & rescue', year: '2025', text: 'Proposed portable communication device that keeps rescue teams connected without cell towers, using a Raspberry Pi, software-defined radio and a self-healing mesh.', role: 'Team Leader' },
             { img: 'triage-doc', title: 'Triage-Doc', type: 'Health tech', year: '2025', text: 'Triage prototype for GEMASTIK XVIII that combines vital-sign sensors, an ESP-CAM and AI to suggest patient priority on a web dashboard. Custom PCB and 3D-printed casing.' },
             { img: 'armor', title: 'A.R.M.O.R', type: 'Digital twin', year: '2026', text: 'Digital-twin concept and scaled rover prototype for mining fleets, built for ASTRANAUTS 2026 with a Raspberry Pi 5, LiDAR, cameras and GPS.' },
@@ -1025,6 +1010,13 @@
             { img: 'balikinbox', title: 'BALIKINBOX', type: 'Green business', text: 'Deposit-based stainless steel packaging concept for food delivery, backed by a survey of 100 respondents.' },
             { img: 'propostack', title: 'PropoStack', type: 'Platform concept', text: 'Platform concept offering verified proposal templates and competition references for students.' },
             { img: 'wetv', title: 'WeTV Marketing Plan', type: 'Case study', text: "Marketing strategy case study to grow WeTV's audience in Indonesia." }
+        ];
+
+        // Optional fields are hidden when missing: year, role, doi, url, project
+        const PUBLICATIONS = [
+            { kind: 'journal', venue: 'Journal of Computer Science and Informatics Engineering', title: 'Explainable Machine Learning for Food Allergen Detection Using Tree-Based Ensembles' },
+            { kind: 'conference', venue: 'We Are Student Conference', year: '2026', role: 'First author', project: 'aims', title: 'Smart Infusion and Vital-Sign Monitoring System with Text-to-Speech Notification for Efficient Patient Care' },
+            { kind: 'conference', venue: 'We Are Student Conference', year: '2026', role: 'Co-author', project: 'doughlytics', title: 'Doughlytics: An Edge-Cloud Integrated IoT Scale and Thermal Sensing System for Quality Control in Artisanal Baking' }
         ];
 
         const CERTS = [
@@ -1187,6 +1179,29 @@
                 learning: 'An LLM inside a physical product is mostly an interface problem. Response length, latency and recovery from a misheard ingredient mattered more than model choice. Keeping the pipeline light enough for the Pi was its own optimization exercise.',
                 stack: ['Raspberry Pi 4', 'Python', 'Google Speech Recognition', 'OpenRouter API', 'DeepSeek', 'Text-to-speech', 'LCD'],
                 links: { docs: 'https://drive.google.com/drive/folders/1oAq5-AW3JsVbrKyxijgfngX_rjI-VuzM?usp=drive_link' }
+            },
+            doughlytics: {
+                kicker: 'IoT · Food production', title: 'Doughlytics',
+                subtitle: 'Edge-cloud smart scale and thermal probe for artisan bakeries.',
+                role: 'Co-author', team: 'Team project',
+                events: ['Paper · We Are Student Conference 2026'],
+                image: './images/doughlytics/cover.webp', imageAlt: 'Doughlytics smart scale unit with its display on',
+                metrics: [
+                    { value: '0.53 g', label: 'weighing RMSE' },
+                    { value: 'n = 940', label: 'weight samples' },
+                    { value: '0.43 °C', label: 'PT100 probe RMSE' }
+                ],
+                problem: 'Consistent artisan baking depends on weighing ingredients accurately and controlling dough temperature during mixing. Small bakeries often lack structured guidance for either one.',
+                build: 'A smart scale on an ESP32-S3 that guides each weighing step, and a handheld PT100 thermometer on an ESP32-C3 that sends readings to the scale over BLE. Recipes and batch logs sync to Firebase and are managed in a Flutter app. The scale keeps working when Wi-Fi is down.',
+                results: 'Weight was tested from 100 to 4,700 g against a commercial scale, with 0.53 g RMSE over 940 samples. The PT100 probe reached 0.43 °C RMSE from 4 to 30 °C.',
+                stack: ['ESP32-S3 (scale)', 'ESP32-C3 (probe)', 'PT100 + MAX31865', 'BLE', 'FreeRTOS', 'Firebase', 'Flutter'],
+                gallery: [
+                    { src: './images/doughlytics/scale.webp', alt: 'Beige smart scale unit with a colour display and five buttons', caption: 'Scale unit, ESP32-S3' },
+                    { src: './images/doughlytics/probe.webp', alt: 'Handheld thermometer with a small display and a metal probe', caption: 'Handheld PT100 probe, ESP32-C3' },
+                    { src: './images/doughlytics/app.webp', alt: 'Three app screens: recipe book, recipe detail and batch history', caption: 'Flutter app: recipes and batch history' },
+                    { src: './images/doughlytics/diagram.webp', alt: 'System diagram linking the scale, thermometer, Firebase and mobile app', caption: 'System diagram' }
+                ],
+                links: {}
             }
         };
         const ORDER = Object.keys(PROJECTS);
@@ -1424,6 +1439,31 @@
         /* =========================================================
            MORE BUILDS + CERTIFICATIONS
            ========================================================= */
+        const projectButton = (id, label) => {
+            const btn = el('button', 'press relative z-[5] mt-4 inline-flex items-center gap-2 text-xs t-muted h-accent transition-colors', label + ' ');
+            btn.type = 'button'; btn.dataset.project = id;
+            const mark = el('i', 'fa-solid fa-arrow-right text-[10px]'); mark.setAttribute('aria-hidden', 'true');
+            btn.append(mark);
+            return btn;
+        };
+        PUBLICATIONS.forEach(p => {
+            const li = el('li', 'panel spot spot-fill lift rounded-xl p-5');
+            const top = el('p', 'flex items-center gap-2 label !text-[10px] t-accent');
+            const mark = el('i', 'fa-solid ' + (p.kind === 'journal' ? 'fa-book-open' : 'fa-file-lines')); mark.setAttribute('aria-hidden', 'true');
+            top.append(mark, document.createTextNode(p.venue));
+            li.append(top, el('p', 'mt-3 text-[15px] leading-snug t-strong', p.title));
+            const meta = [p.year, p.role].filter(Boolean).join(' · ');
+            if (meta) li.append(el('p', 'mt-3 text-xs t-faint', meta));
+            const url = p.url || (p.doi && 'https://doi.org/' + p.doi);
+            if (url) {
+                const a = el('a', 'relative z-[5] mt-3 block text-xs t-accent break-words', p.doi ? 'DOI: ' + p.doi : 'Read the paper');
+                a.href = url; a.target = '_blank'; a.rel = 'noopener';
+                li.append(a);
+            }
+            if (p.project) li.append(projectButton(p.project, 'Related build: ' + PROJECTS[p.project].title));
+            $(p.kind === 'journal' ? '#pub-journal' : '#pub-conference').append(li);
+        });
+
         const buildGrid = $('#build-grid'), buildToggle = $('#build-toggle');
         const buildPrev = $('#build-prev'), buildNext = $('#build-next');
         BUILDS.forEach(b => {
@@ -1437,7 +1477,9 @@
                 el('h3', 'mt-2 text-lg font-semibold t-strong leading-snug', b.title),
                 el('p', 'mt-2 text-sm t-body leading-relaxed', b.text)
             );
+            if (b.metric) body.append(el('p', 'mt-3 inline-block text-[11px] px-2.5 py-1 rounded-full border c-accent t-accent', b.metric));
             if (b.role) body.append(el('p', 'mt-3 text-xs t-accent', b.role));
+            if (b.project) body.append(projectButton(b.project, 'Open case study'));
             li.append(img, body);
             buildGrid.append(li);
         });
