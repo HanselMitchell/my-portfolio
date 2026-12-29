@@ -2,7 +2,6 @@
 
 Data that is still missing. The site hides each element until it is filled in (`index.html`, in the DATA block).
 
-- [ ] Doughlytics: describe my contribution (`PROJECTS.doughlytics.contribution`).
 - [ ] RoboGrid Inspect: my contribution and what I learned (`contribution`, `learning`).
 - [ ] RoboGrid Inspect: add accuracy figures only after they are measured.
 - [ ] Papers: DOI or link for Smart Infusion and Doughlytics (`PUBLICATIONS[].doi` or `url`).

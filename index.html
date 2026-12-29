@@ -374,7 +374,7 @@
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
                 <div class="grid lg:grid-cols-[1fr_2.4fr] gap-6 lg:gap-12 reveal">
                     <h2 class="label t-body">About</h2>
-                    <p class="max-w-3xl text-lg sm:text-xl leading-relaxed t-body">I study Computer Engineering at BINUS University in Jakarta and build embedded systems from sensor to PCB to dashboard. My work so far includes a factory inspection robot, an unmanned survey vessel and a smart infusion monitor. I focus on IoT, robotics and AI on low-power hardware, and two of my projects became conference papers in 2026. I am looking for research work and internships.</p>
+                    <p class="max-w-3xl text-lg sm:text-xl leading-relaxed t-body">I study Computer Engineering at BINUS University in Jakarta and build embedded systems from sensor to PCB to dashboard. My work so far includes a factory inspection robot, an unmanned survey vessel and a smart infusion monitor. I focus on IoT, robotics and AI on low-power hardware, and I have two conference papers from 2026. I am looking for research work and internships.</p>
                 </div>
             </div>
         </section>
@@ -1005,7 +1005,6 @@
         // date: 'YYYY-MM-DD', or 'YYYY' when only the year is known
         /* More builds, shown in one scrolling row; images are 800x500 webp in ./images/builds/ */
         const BUILDS = [
-            { img: 'doughlytics', alt: 'Doughlytics smart scale unit with its display on', project: 'doughlytics', title: 'Doughlytics', type: 'IoT', year: '2026', metric: '0.53 g RMSE, n = 940', text: 'Edge-cloud smart scale and thermal probe for artisan bakeries.', role: 'Co-author' },
             { img: 'linksar', alt: 'Render of the LinkSAR handheld device with a map on screen', title: 'LinkSAR', type: 'Search & rescue', year: '2025', text: 'Proposed portable communication device that keeps rescue teams connected without cell towers, using a Raspberry Pi, software-defined radio and a self-healing mesh.', role: 'Team Leader' },
             { img: 'triage-doc', alt: 'Hand holding the grey Triage-Doc scanner', title: 'Triage-Doc', type: 'Health tech', year: '2025', text: 'Triage prototype for GEMASTIK XVIII that combines vital-sign sensors, an ESP-CAM and AI to suggest patient priority on a web dashboard. Custom PCB and 3D-printed casing.' },
             { img: 'armor', alt: 'A.R.M.O.R control screen with a mine road camera view, speed and distance', title: 'A.R.M.O.R', type: 'Digital twin', year: '2026', text: 'Digital-twin concept and scaled rover prototype for mining fleets, built for ASTRANAUTS 2026 with a Raspberry Pi 5, LiDAR, cameras and GPS.' },
@@ -1029,7 +1028,7 @@
         const PUBLICATIONS = [
             { kind: 'journal', venue: 'Journal of Computer Science and Informatics Engineering', title: 'Explainable Machine Learning for Food Allergen Detection Using Tree-Based Ensembles' },
             { kind: 'conference', venue: 'We Are Student Conference', year: '2026', role: 'First author', project: 'aims', title: 'Smart Infusion and Vital-Sign Monitoring System with Text-to-Speech Notification for Efficient Patient Care' },
-            { kind: 'conference', venue: 'We Are Student Conference', year: '2026', role: 'Co-author', project: 'doughlytics', title: 'Doughlytics: An Edge-Cloud Integrated IoT Scale and Thermal Sensing System for Quality Control in Artisanal Baking' }
+            { kind: 'conference', venue: 'We Are Student Conference', year: '2026', role: 'Co-author', title: 'Doughlytics: An Edge-Cloud Integrated IoT Scale and Thermal Sensing System for Quality Control in Artisanal Baking' }
         ];
 
         const CERTS = [
@@ -1192,29 +1191,6 @@
                 learning: 'An LLM inside a physical product is mostly an interface problem. Response length, latency and recovery from a misheard ingredient mattered more than model choice. Keeping the pipeline light enough for the Pi was its own optimization exercise.',
                 stack: ['Raspberry Pi 4', 'Python', 'Google Speech Recognition', 'OpenRouter API', 'DeepSeek', 'Text-to-speech', 'LCD'],
                 links: { docs: 'https://drive.google.com/drive/folders/1oAq5-AW3JsVbrKyxijgfngX_rjI-VuzM?usp=drive_link' }
-            },
-            doughlytics: {
-                kicker: 'IoT · Food production', title: 'Doughlytics',
-                subtitle: 'Edge-cloud smart scale and thermal probe for artisan bakeries.',
-                role: 'Co-author', team: 'Team project',
-                events: ['Paper · We Are Student Conference 2026'],
-                image: './images/doughlytics/cover.webp', imageAlt: 'Doughlytics smart scale unit with its display on',
-                metrics: [
-                    { value: '0.53 g', label: 'weighing RMSE' },
-                    { value: 'n = 940', label: 'weight samples' },
-                    { value: '0.43 °C', label: 'PT100 probe RMSE' }
-                ],
-                problem: 'Consistent artisan baking depends on weighing ingredients accurately and controlling dough temperature during mixing. Small bakeries often lack structured guidance for either one.',
-                build: 'A smart scale on an ESP32-S3 that guides each weighing step, and a handheld PT100 thermometer on an ESP32-C3 that sends readings to the scale over BLE. Recipes and batch logs sync to Firebase and are managed in a Flutter app. The scale keeps working when Wi-Fi is down.',
-                results: 'Weight was tested from 100 to 4,700 g against a commercial scale, with 0.53 g RMSE over 940 samples. The PT100 probe reached 0.43 °C RMSE from 4 to 30 °C.',
-                stack: ['ESP32-S3 (scale)', 'ESP32-C3 (probe)', 'PT100 + MAX31865', 'BLE', 'FreeRTOS', 'Firebase', 'Flutter'],
-                gallery: [
-                    { src: './images/doughlytics/scale.webp', alt: 'Beige smart scale unit with a colour display and five buttons', caption: 'Scale unit, ESP32-S3' },
-                    { src: './images/doughlytics/probe.webp', alt: 'Handheld thermometer with a small display and a metal probe', caption: 'Handheld PT100 probe, ESP32-C3' },
-                    { src: './images/doughlytics/app.webp', alt: 'Three app screens: recipe book, recipe detail and batch history', caption: 'Flutter app: recipes and batch history' },
-                    { src: './images/doughlytics/diagram.webp', alt: 'System diagram linking the scale, thermometer, Firebase and mobile app', caption: 'System diagram' }
-                ],
-                links: {}
             }
         };
         const ORDER = Object.keys(PROJECTS);
