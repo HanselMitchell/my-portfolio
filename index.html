@@ -1024,7 +1024,15 @@
             { date: '2024', result: 'Top 5 Finalist', event: 'IMCB × ISG Marketing Plan Competition', org: 'BINUS University', level: 'university', place: 'finalist' },
             { date: '2023', result: 'Best AI Implementation', event: 'AI for Community Impact Summer Program', org: 'National University of Singapore', level: 'international', place: 'special' },
             { date: '2023', result: 'Silver Medal', event: 'Thailand International Mathematical Olympiad (TIMO)', org: 'OCEC', level: 'international', place: 'medal' },
-            { date: '2021', result: 'Silver Medal', event: 'American Mathematics Olympiad (AMO)', org: 'SIMCC', level: 'international', place: 'medal' }
+            { date: '2021', result: 'Silver Medal', event: 'American Mathematics Olympiad (AMO)', org: 'SIMCC', level: 'international', place: 'medal' },
+            { date: '2026', result: "Dean's List", event: 'Faculty of Engineering', org: 'BINUS University', level: 'university', place: 'special' },
+            { date: '2023', result: "Best Social Project", event: 'Environment category', org: 'Ministry of Education, Culture, Research, and Technology', level: 'national', place: 'special' },
+            { date: '2023', result: "Best Peer Tutor", event: 'Peer tutoring program', org: 'SMAK PENABUR Harapan Indah', level: 'school', place: 'special' },
+            { date: '2023-02', result: "Finalist", event: 'Mathematics Champ Competition', org: 'BPK PENABUR', level: 'national', place: 'finalist' },
+            { date: '2022', result: "Bronze Medal", event: 'American Mathematics Olympiad (AMO)', org: 'SIMCC', level: 'international', place: 'medal' },
+            { date: '2022-01', result: "Bronze Medal", event: 'ORC VI (Mathematics)', org: 'Rihand Creative', level: 'national', place: 'medal' },
+            { date: '2021-12', result: "Bronze Medal", event: 'Big Bay Bei Mathematical Olympiad, Heat Round', org: 'OCEC', level: 'international', place: 'medal' },
+            { date: '2021-03', result: "Silver Medal", event: 'OMNAS 10 (Mathematics), Province Level', org: 'EEC', level: 'provincial', place: 'medal' }
         ];
 
         const PROJECTS = {
@@ -1109,7 +1117,7 @@
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-        const fmtDate = d => d.length === 4 ? d : `${+d.slice(8, 10)} ${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+        const fmtDate = d => d.length === 4 ? d : `${d.length > 7 ? +d.slice(8, 10) + ' ' : ''}${MONTHS[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
 
         $('#year').textContent = new Date().getFullYear();
 
@@ -1276,7 +1284,7 @@
             special: ['fa-star', 't-accent c-accent'],
             finalist: ['fa-flag-checkered', 't-muted s-soft b-line']
         };
-        const LEVEL_BADGE = { international: 'c-accent-b t-accent', national: 'b-line t-body', university: 'b-line t-faint' };
+        const LEVEL_BADGE = { international: 'c-accent-b t-accent', national: 'b-line t-body', university: 'b-line t-faint', provincial: 'b-line t-faint', school: 'b-line t-faint' };
         const groupsHost = $('#award-groups');
 
         function awardCard(a) {
