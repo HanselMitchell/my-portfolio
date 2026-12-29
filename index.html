@@ -27,24 +27,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="preload" as="image" href="./images/profile-cutout.webp" type="image/webp">
 
-    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ink: { 950: '#05080f', 900: '#070b14', 850: '#0b111d' },
-                        accent: { 100: '#e3f5ff', 200: '#c6eaff', 300: '#a6dfff', 400: '#6cc7f2', 500: '#33a9dd', 600: '#0d78a8' }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        display: ['Anton', 'Impact', 'sans-serif'],
-                        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
-                    }
-                }
-            }
-        };
-    </script>
 
     <script type="application/ld+json">
     {
@@ -248,6 +230,8 @@
         ::selection { background: rgba(166, 223, 255, 0.5); color: var(--strong); }
         :focus-visible { outline: 2px solid var(--accent-t); outline-offset: 3px; border-radius: 6px; }
     </style>
+    <!-- After the inline styles on purpose: same order the Tailwind CDN used. Rebuild with: cd tools && npm run build -->
+    <link rel="stylesheet" href="./css/site.css">
 </head>
 <body class="no-js font-sans overflow-x-hidden">
     <script>document.body.classList.remove('no-js');</script>

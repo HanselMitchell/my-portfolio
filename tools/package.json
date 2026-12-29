@@ -1,0 +1,9 @@
+{
+  "name": "portfolio-tools",
+  "private": true,
+  "description": "Local build for css/site.css and the meta description. Vercel only serves the committed files.",
+  "scripts": {
+    "build": "node stamp.js && tailwindcss -c tailwind.config.js -i tailwind.css -o ../css/site.css --minify"
+  },
+  "devDependencies": { "tailwindcss": "3.4.17" }
+}
